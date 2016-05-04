@@ -2,7 +2,7 @@ Rails.application.routes.draw do
 
   get 'histories/index'
 
-  get 'histories/refresh'
+  post 'histories/refresh'
 
   root 'histories#index'
 
