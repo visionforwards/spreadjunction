@@ -33,6 +33,8 @@ class IGClientService
     transactions.each do |transaction|
       transaction["profitAndLoss"] = transaction["profitAndLoss"].delete(transaction["currency"]).to_f
       transaction["size"] = transaction["size"].to_i
+      transaction['closeLevel'] = transaction['closeLevel'].to_f
+      transaction['openLevel'] = transaction['openLevel'].to_f
     end
     transactions
   end

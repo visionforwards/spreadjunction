@@ -16,10 +16,8 @@ class HistoriesController < ApplicationController
   private
   def authorize(username, password, api_key)
     @service = IGClientService.new(username, password, api_key)
-    @transactions = @service.fetch_deal_history(1000000)
+    @transactions = @service.fetch_deal_history(10000000)
     @deals = @transactions.select {|t| t["transactionType"] == "DEAL" }
                  .group_by{ |t| t['instrumentName'] }
-    @other_transactions = @transactions.select {|t| t["transactionType"] != "DEAL" }
-                              .group_by{ |t| t['instrumentName'] }
   end
 end

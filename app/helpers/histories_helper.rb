@@ -50,4 +50,29 @@ module HistoriesHelper
       'danger'
     end
   end
+
+  def transaction_profit_loss_css(transaction)
+    profit = transaction['profitAndLoss']
+    if profit > 0
+      'success'
+    elsif profit < 0
+      'danger'
+    end
+  end
+
+  def transaction_buy_sell_title(transaction)
+    if transaction['size'] > 0
+      'BUY | '
+    elsif transaction['size'] < 0
+      'SELL | '
+    end
+  end
+
+  def calculate_pips(transaction)
+    if transaction['size'] > 0
+      transaction['openLevel'] - transaction['closeLevel']
+    elsif transaction['size'] < 0
+      transaction['closeLevel'] - transaction['openLevel']
+    end
+  end
 end
