@@ -21,7 +21,7 @@
 <% if @transactions %>
     <h1>History</h1>
     <h2>Markets</h2>
-    <table class="table table-striped table-hover text-center">
+    <table class="table table-striped table-hover table-responsive text-center">
       <thead>
       <tr>
         <th class="text-center">Market</th>
@@ -36,7 +36,7 @@
       </thead>
       <tbody>
       <% for instrument_name, deals in @deals %>
-        <tr>
+        <tr class="<%= total_positions_profit_loss_css(deals) %>">
           <td><%= instrument_name %></td>
           <td><%= deals.count %></td>
           <td><%= profitable_percentage(deals) %> %</td>
@@ -44,7 +44,7 @@
           <td><%= long_positions_profit_loss(deals) %></td>
           <td><%= short_positions_count(deals) %></td>
           <td><%= short_positions_profit_loss(deals) %></td>
-          <td></td>
+          <td><%= total_positions_profit_loss(deals) %></td>
         </tr>
       <% end %>
       </tbody>
