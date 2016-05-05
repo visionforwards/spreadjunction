@@ -36,16 +36,16 @@
       </thead>
       <tbody>
       <% for instrument_name, deals in @deals %>
-        <tr class="<%= total_positions_profit_loss_css(deals) %>">
-          <td><%= instrument_name %></td>
-          <td><%= deals.count %></td>
-          <td><%= profitable_percentage(deals) %> %</td>
-          <td><%= long_positions_count(deals) %></td>
-          <td><%= long_positions_profit_loss(deals) %></td>
-          <td><%= short_positions_count(deals) %></td>
-          <td><%= short_positions_profit_loss(deals) %></td>
-          <td><%= total_positions_profit_loss(deals) %></td>
-        </tr>
+          <tr class="<%= total_positions_profit_loss_css(deals) %>">
+            <td><%= instrument_name %></td>
+            <td><%= deals.count %></td>
+            <td><%= profitable_percentage(deals) %> %</td>
+            <td><%= long_positions_count(deals) %></td>
+            <td><%= long_positions_profit_loss(deals) %></td>
+            <td><%= short_positions_count(deals) %></td>
+            <td><%= short_positions_profit_loss(deals) %></td>
+            <td><%= total_positions_profit_loss(deals) %></td>
+          </tr>
       <% end %>
       </tbody>
     </table>
@@ -64,16 +64,18 @@
       </tr>
       </thead>
       <tbody>
-      <% @transactions.each do |transaction| %>
-          <tr class="<%= transaction_profit_loss_css(transaction) %>">
-            <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
-            <td><%= transaction["size"] %></td>
-            <td><%= transaction["openLevel"] %></td>
-            <td><%= transaction["closeLevel"] %></td>
-            <td><%= transaction['dateUtc'] %></td>
-            <td><%= calculate_pips(transaction) %></td>
-            <td><%= transaction["profitAndLoss"] %></td>
-          </tr>
+      <% for instrument_name, deals in @deals %>
+          <% deals.each do |transaction| %>
+              <tr class="<%= transaction_profit_loss_css(transaction) %>">
+                <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
+                <td><%= transaction["size"] %></td>
+                <td><%= transaction["openLevel"] %></td>
+                <td><%= transaction["closeLevel"] %></td>
+                <td><%= transaction['dateUtc'] %></td>
+                <td><%= calculate_pips(transaction) %></td>
+                <td><%= transaction["profitAndLoss"] %></td>
+              </tr>
+          <% end %>
       <% end %>
       </tbody>
     </table>
