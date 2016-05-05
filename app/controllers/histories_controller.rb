@@ -1,9 +1,21 @@
 class HistoriesController < ApplicationController
+
   def index
-    @response = IGClientService.new('spreadj', 'Love2trade!', '4beaaaca3d7b9c94d49dd9ec3a7861e85c04e60b')
+
   end
 
   def refresh
-    redirect_to histories_index_path
+    authorize(params[:username], params[:password], params[:api_key])
+    render :index
+  end
+
+  def histories_params
+    params.permit(:api_key, :username, :password)
+  end
+
+  private
+  def authorize(username, password, api_key)
+    @service = IGClientService.new(username, password, api_key)
+    ap JSON.parse(@service.fetch_deal_history(1000000).body)
   end
 end
