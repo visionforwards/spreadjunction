@@ -20,7 +20,7 @@ class IGClientService
   end
 
   def fetch_deal_history(max_span)
-    @connection.get do |req|
+    request = @connection.get do |req|
       req.url "/gateway/deal/history/transactions?maxSpanSeconds=#{max_span}"
       req.headers['Content-Type'] = 'application/json; charset=UTF-8'
       req.headers['accept'] = 'application/json; charset=UTF-8'
@@ -29,6 +29,12 @@ class IGClientService
       req.headers['X-SECURITY-TOKEN'] = @token
       req.headers['version'] = '2'
     end
+    transactions = JSON.parse(request.body)["transactions"]
+    transactions.each do |transaction|
+      transaction["profitAndLoss"] = transaction["profitAndLoss"].delete(transaction["currency"]).to_f
+      transaction["size"] = transaction["size"].to_i
+    end
+    transactions
   end
 
   private

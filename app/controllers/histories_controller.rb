@@ -16,6 +16,9 @@ class HistoriesController < ApplicationController
   private
   def authorize(username, password, api_key)
     @service = IGClientService.new(username, password, api_key)
-    ap JSON.parse(@service.fetch_deal_history(1000000).body)
+    @transactions = @service.fetch_deal_history(1000000)
+    @deals = @transactions.select {|f| f["transactionType"] == "DEAL" }
+                 .group_by{ |deal| deal['instrumentName'] }
+    ap @deals
   end
 end
