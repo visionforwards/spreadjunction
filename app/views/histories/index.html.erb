@@ -58,8 +58,8 @@
         <th class="text-center">Size</th>
         <th class="text-center">Open</th>
         <th class="text-center">Close</th>
-        <th class="text-center">Close Time (UTC)</th>
         <th class="text-center">Pips</th>
+        <th class="text-center">Close Time (UTC)</th>
         <th class="text-center">P/L</th>
       </tr>
       </thead>
@@ -71,8 +71,8 @@
                 <td><%= transaction["size"] %></td>
                 <td><%= transaction["openLevel"] %></td>
                 <td><%= transaction["closeLevel"] %></td>
-                <td><%= transaction['dateUtc'] %></td>
                 <td><%= calculate_pips(transaction) %></td>
+                <td><%= transaction['dateUtc'] %></td>
                 <td><%= transaction["profitAndLoss"] %></td>
               </tr>
           <% end %>
