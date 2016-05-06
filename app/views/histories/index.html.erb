@@ -36,15 +36,15 @@
       </thead>
       <tbody>
       <% for instrument_name, deals in @deals %>
-          <tr class="<%= total_positions_profit_loss_css(deals) %>">
+          <tr>
             <td><%= instrument_name %></td>
             <td><%= deals.count %></td>
             <td><%= profitable_percentage(deals) %> %</td>
             <td><%= long_positions_count(deals) %></td>
-            <td><%= long_positions_profit_loss(deals) %></td>
+            <td><%= '%.2f' % long_positions_profit_loss(deals).round(2) %></td>
             <td><%= short_positions_count(deals) %></td>
-            <td><%= short_positions_profit_loss(deals) %></td>
-            <td><%= total_positions_profit_loss(deals) %></td>
+            <td><%= '%.2f' % short_positions_profit_loss(deals).round(2) %></td>
+            <td><%= sanitize profit_loss_format(total_positions_profit_loss(deals)) %></td>
           </tr>
       <% end %>
       </tbody>
@@ -66,14 +66,14 @@
       <tbody>
       <% for instrument_name, deals in @deals %>
           <% deals.each do |transaction| %>
-              <tr class="<%= transaction_profit_loss_css(transaction) %>">
+              <tr>
                 <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
                 <td><%= transaction["size"] %></td>
-                <td><%= transaction["openLevel"] %></td>
-                <td><%= transaction["closeLevel"] %></td>
-                <td><%= calculate_pips(transaction) %></td>
+                <td><%= '%.2f' % transaction["openLevel"].round(2) %></td>
+                <td><%= '%.2f' % transaction["closeLevel"].round(2) %></td>
+                <td><%= '%.2f' % calculate_pips(transaction) if calculate_pips(transaction) %></td>
                 <td><%= transaction['dateUtc'] %></td>
-                <td><%= transaction["profitAndLoss"] %></td>
+                <td><%= sanitize profit_loss_format(transaction["profitAndLoss"], transaction["currency"]) %></td>
               </tr>
           <% end %>
       <% end %>

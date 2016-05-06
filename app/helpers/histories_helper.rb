@@ -39,25 +39,9 @@ module HistoriesHelper
   end
 
   def total_positions_profit_loss(transactions)
-    long_positions_profit_loss(transactions) + short_positions_profit_loss(transactions)
-  end
-
-  def total_positions_profit_loss_css(transactions)
-    total = total_positions_profit_loss(transactions)
-    if total > 0
-      'success'
-    elsif total < 0
-      'danger'
-    end
-  end
-
-  def transaction_profit_loss_css(transaction)
-    profit = transaction['profitAndLoss']
-    if profit > 0
-      'success'
-    elsif profit < 0
-      'danger'
-    end
+    profit_loss = long_positions_profit_loss(transactions) + short_positions_profit_loss(transactions)
+    #currency = transactions.first['currency']
+    #profit_loss_format(profit_loss, currency)
   end
 
   def transaction_buy_sell_title(transaction)
@@ -73,6 +57,15 @@ module HistoriesHelper
       transaction['openLevel'] - transaction['closeLevel']
     elsif transaction['size'] < 0
       transaction['closeLevel'] - transaction['openLevel']
+    end
+  end
+
+  def profit_loss_format(profit_loss, *currency)
+    profit_loss = ('%.2f' % profit_loss.round(2)).to_f
+    if profit_loss > 0
+      "<span class='label label-success'>#{currency.first unless currency.empty?}#{profit_loss}</span>"
+    elsif profit_loss < 0
+      "<span class='label label-danger'>(#{currency.first unless currency.empty?}#{profit_loss.abs})</span>"
     end
   end
 end
