@@ -6,7 +6,7 @@ class HistoriesController < ApplicationController
 
   def refresh
     authorize(params[:username], params[:password], params[:api_key])
-    fetch_deal_history(100000000)
+    fetch_deal_history(1000000)
     render :index
   end
 
