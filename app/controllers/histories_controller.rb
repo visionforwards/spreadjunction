@@ -6,7 +6,7 @@ class HistoriesController < ApplicationController
 
   def refresh
     authorize(params[:username], params[:password], params[:api_key])
-    fetch_deal_history(1000000)
+    fetch_deal_history(6.months.ago)
     render :index
   end
 
@@ -18,8 +18,8 @@ class HistoriesController < ApplicationController
   def authorize(username, password, api_key)
     @service = IGClientService.new(username, password, api_key)
   end
-  def fetch_deal_history(max_span_seconds)
-    @transactions = @service.fetch_deal_history(max_span_seconds)
+  def fetch_deal_history(from)
+    @transactions = @service.fetch_deal_history(from)
     @deals = @transactions.select {|t| t["transactionType"] == "DEAL" }
                  .group_by{ |t| t['instrumentName'] }
   end

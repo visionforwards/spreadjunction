@@ -19,9 +19,10 @@ class IGClientService
     self
   end
 
-  def fetch_deal_history(max_span)
+  def fetch_deal_history(from)
     request = @connection.get do |req|
-      req.url "/gateway/deal/history/transactions?maxSpanSeconds=#{max_span}&pageSize=0"
+      from = from.strftime("%FT%R")
+      req.url "/gateway/deal/history/transactions?from=#{from}&pageSize=0"
       req.headers['Content-Type'] = 'application/json; charset=UTF-8'
       req.headers['accept'] = 'application/json; charset=UTF-8'
       req.headers['X-IG-API-KEY'] = @api_key
