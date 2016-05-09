@@ -34,7 +34,7 @@ class IGClientService
     transactions = JSON.parse(request.body)["transactions"]
     transactions.each do |transaction|
       transaction["profitAndLoss"] = transaction["profitAndLoss"].delete(transaction["currency"]).to_f
-      transaction["size"] = transaction["size"].to_i
+      transaction["size"] = transaction["size"].to_f
       transaction['closeLevel'] = transaction['closeLevel'].to_f
       transaction['openLevel'] = transaction['openLevel'].to_f
     end

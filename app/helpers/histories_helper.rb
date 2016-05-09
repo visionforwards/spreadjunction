@@ -56,12 +56,12 @@ module HistoriesHelper
     unless transaction['size'] == 0
       transaction['openLevel'] - transaction['closeLevel']
     else
-      0
+      0.0
     end
   end
 
   def calculate_pips_total(transactions)
-    total = 0
+    total = 0.0
     unless transactions.empty? || transactions.nil?
       transactions.each do |transaction|
         total += calculate_pips(transaction)
