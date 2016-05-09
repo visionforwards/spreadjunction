@@ -1,7 +1,7 @@
 module HistoriesHelper
   def profitable_percentage(transactions)
     profitable_transactions = transactions.select {|transaction| transaction["profitAndLoss"] > 0}
-    profitable_transactions.count / transactions.count * 100
+    profitable_transactions.count.to_f / transactions.count.to_f * 100
   end
 
   def short_positions(transactions)
@@ -55,7 +55,19 @@ module HistoriesHelper
   def calculate_pips(transaction)
     unless transaction['size'] == 0
       transaction['openLevel'] - transaction['closeLevel']
+    else
+      0
     end
+  end
+
+  def calculate_pips_total(transactions)
+    total = 0
+    unless transactions.empty? || transactions.nil?
+      transactions.each do |transaction|
+        total += calculate_pips(transaction)
+      end
+    end
+    total
   end
 
   def profit_loss_format(profit_loss, *currency)

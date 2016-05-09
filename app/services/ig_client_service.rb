@@ -38,7 +38,21 @@ class IGClientService
       transaction['closeLevel'] = transaction['closeLevel'].to_f
       transaction['openLevel'] = transaction['openLevel'].to_f
     end
-    transactions
+
+    #TODO: To refactor into model
+    deals = transactions.select { |t| t["transactionType"] == "DEAL" }
+    deals_by_market = deals.group_by{ |t| t['instrumentName'] }
+
+    deals_by_span_struct = Struct.new(:today, :this_week, :this_month, :this_year)
+    deals_by_span = deals_by_span_struct.new(
+      deals.select { |t| t['date'] == Date.current.strftime("%F") },
+      deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_week },
+      deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_month },
+      deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_year }
+    )
+
+    transactions_struct = Struct.new(:transactions, :deals, :deals_by_market, :deals_by_span)
+    transactions_struct.new(transactions, deals, deals_by_market, deals_by_span)
   end
 
   private
