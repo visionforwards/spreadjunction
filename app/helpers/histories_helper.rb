@@ -53,10 +53,8 @@ module HistoriesHelper
   end
 
   def calculate_pips(transaction)
-    if transaction['size'] > 0
+    unless transaction['size'] == 0
       transaction['openLevel'] - transaction['closeLevel']
-    elsif transaction['size'] < 0
-      transaction['closeLevel'] - transaction['openLevel']
     end
   end
 
