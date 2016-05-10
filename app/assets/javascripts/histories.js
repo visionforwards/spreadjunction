@@ -1,6 +1,14 @@
 var marketsTable = $(document).ready(function () {
   $('#markets').DataTable({
-    renderer: "bootstrap"
+    renderer: "bootstrap",
+    "columnDefs": [
+      {
+        "render": function ( data, type, row ) {
+          return "<a href='#transactions' class='market'>" + data + "</a>";
+        },
+        "targets": 0
+      }
+    ]
   });
 
   var transactionsTable = $('#transactions').DataTable({
@@ -8,7 +16,9 @@ var marketsTable = $(document).ready(function () {
     "order": [[5, "desc"]]
   });
 
-  //transactionsTable.search( "GBP" ).draw();
+  $( "#markets" ).on( 'click', '.market', function(e) {
+    transactionsTable.search($(e.target).text()).draw();
+  });
 
   $('.dataTables_length').find('label').addClass('form-inline')
   $('.dataTables_filter').find('label').addClass('form-inline')
