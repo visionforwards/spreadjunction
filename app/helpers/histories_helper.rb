@@ -70,12 +70,12 @@ module HistoriesHelper
     total
   end
 
-  def profit_loss_format(profit_loss, *currency)
+  def profit_loss_format(profit_loss)
     profit_loss = ('%.2f' % profit_loss.round(2)).to_f
     if profit_loss > 0
-      "<span class='label label-success'>#{currency.first unless currency.empty?}#{profit_loss}</span>"
+      "<span class='label label-success'>#{profit_loss}</span>"
     elsif profit_loss < 0
-      "<span class='label label-danger'>(#{currency.first unless currency.empty?}#{profit_loss.abs})</span>"
+      "<span class='label label-danger'>#{profit_loss}</span>"
     end
   end
 end
