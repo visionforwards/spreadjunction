@@ -132,7 +132,7 @@
           <% @deals.each do |transaction| %>
               <tr>
                 <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
-                <td><%= transaction["size"] %></td>
+                <td><%= '%.2f' % transaction["size"].round(2) %></td>
                 <td><%= '%.2f' % transaction["openLevel"].round(2) %></td>
                 <td><%= '%.2f' % transaction["closeLevel"].round(2) %></td>
                 <td><%= '%.2f' % calculate_pips(transaction) if calculate_pips(transaction) %></td>
