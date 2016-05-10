@@ -4,6 +4,6 @@ $(document).ready(function () {
   });
   $('#transactions').DataTable({
     renderer: "bootstrap",
-    "order": [[4, "desc"]]
+    "order": [[5, "desc"]]
   });
 });
