@@ -1,0 +1,22 @@
+{
+  "name": "spreadjunction",
+  "homepage": "https://github.com/regsapp/spreadjunction",
+  "authors": [
+    "Dzmitry <stormdjent@gmail.com>"
+  ],
+  "description": "",
+  "main": "",
+  "license": "Proprietary",
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "vendor/assets/components",
+    "test",
+    "tests"
+  ],
+  "dependencies": {
+    "chartist": "^0.9.7",
+    "chartist-plugin-tooltip": "^0.0.12"
+  }
+}

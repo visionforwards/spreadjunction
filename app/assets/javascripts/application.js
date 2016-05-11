@@ -14,4 +14,6 @@
 //= require jquery_ujs
 //= require twitter/bootstrap
 //= require turbolinks
+//= require chartist/dist/chartist
+//= require chartist-plugin-tooltip/dist/chartist-plugin-tooltip
 //= require_tree .
