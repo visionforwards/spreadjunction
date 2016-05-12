@@ -43,16 +43,24 @@ class IGClientService
     deals = transactions.select { |t| t["transactionType"] == "DEAL" }
     deals_by_market = deals.group_by{ |t| t['instrumentName'] }
 
-    deals_by_span_struct = Struct.new(:today, :this_week, :this_month, :this_year)
+    deals_by_span_struct = Struct.new(:today, :this_week, :this_month, :this_year, :year_ago)
     deals_by_span = deals_by_span_struct.new(
       deals.select { |t| t['date'] == Date.current.strftime("%F") },
       deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_week },
       deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_month },
-      deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_year }
+      deals.select { |t| DateTime.parse(t['date']) >= Date.today.at_beginning_of_year },
+      deals.select { |t| DateTime.parse(t['date']) >= 1.year.ago.at_beginning_of_year }
     )
 
-    transactions_struct = Struct.new(:transactions, :deals, :deals_by_market, :deals_by_span)
-    transactions_struct.new(transactions, deals, deals_by_market, deals_by_span)
+    deals_by_years = deals.group_by { |d| Date.parse(d['date']).year }
+    deals_by_years_months = {}
+    deals_by_years.map do |year, transactions|
+      deals_by_years_months["#{year}"] = transactions
+                                             .group_by { |d| Date.parse(d['date']).month }
+    end
+
+    transactions_struct = Struct.new(:transactions, :deals, :deals_by_market, :deals_by_span, :deals_by_years_months)
+    transactions_struct.new(transactions, deals, deals_by_market, deals_by_span, deals_by_years_months)
   end
 
   private

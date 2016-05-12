@@ -6,7 +6,7 @@ class HistoriesController < ApplicationController
 
   def refresh
     authorize(params[:username], params[:password], params[:api_key])
-    fetch_deal_history(1.year.ago)
+    fetch_deal_history(2.years.ago.at_beginning_of_year)
     render :index
   end
 
@@ -24,5 +24,6 @@ class HistoriesController < ApplicationController
     @deals = transactions_struct.deals
     @deals_by_market = transactions_struct.deals_by_market
     @deals_by_span = transactions_struct.deals_by_span
+    @deals_by_years_months = transactions_struct.deals_by_years_months
   end
 end

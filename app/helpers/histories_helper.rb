@@ -62,7 +62,7 @@ module HistoriesHelper
 
   def calculate_pips_total(transactions)
     total = 0.0
-    unless transactions.empty? || transactions.nil?
+    unless transactions.nil? || transactions.empty?
       transactions.each do |transaction|
         total += calculate_pips(transaction)
       end
