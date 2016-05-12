@@ -20,6 +20,20 @@ var marketsTable = $(document).ready(function () {
     transactionsTable.search($(e.target).text()).draw();
   });
 
-  $('.dataTables_length').find('label').addClass('form-inline')
-  $('.dataTables_filter').find('label').addClass('form-inline')
+  $('.dataTables_length').find('label').addClass('form-inline');
+  $('.dataTables_filter').find('label').addClass('form-inline');
+
+  $('#pips_tab_link').click(function (e) {
+    e.preventDefault();
+    $(this).tab('show');
+  });
+
+  $('#profit_tab_link').click(function (e) {
+    e.preventDefault();
+    $(this).tab('show');
+    $('.ct-chart-profit').each(function(i, e) {
+      e.__chartist__.update();
+    });
+  });
+
 });

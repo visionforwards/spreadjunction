@@ -20,34 +20,166 @@
 
 <% if @transactions %>
     <h1>History</h1>
-    <div>
-      <h2>Performance</h2>
-      <div class="ct-chart"></div>
-      <script>
-        new Chartist.Bar('.ct-chart', {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-          series: [
-            [
-              <% for month_number in 1..12 %>
+    <h2>Performance</h2>
+    <ul class="nav nav-tabs" role="tablist">
+      <li role="presentation" class="active"><a id="pips_tab_link" href="#pips_tab" aria-controls="pips_tab" role="tab" data-toggle="tab">Pips</a></li>
+      <li role="presentation"><a id="profit_tab_link" href="#profit_tab" aria-controls="profit_tab" role="tab" data-toggle="tab">Profit</a></li>
+    </ul>
+    <div class="tab-content">
+      <div role="tabpanel" class="tab-pane active" id="pips_tab">
+        <div class="ct-chart-pips"></div>
+        <script>
+          var chart = new Chartist.Bar('.ct-chart-pips', {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            series: [
+              [
+                <% for month_number in 1..12 %>
                 <%= calculate_pips_total @deals_by_years_months["#{Date.today.year}"][month_number] %>,
-              <% end %>
+                <% end %>
+              ]
             ]
-          ]
-        }, {
-          stackBars: true,
-          axisY: {
-            labelInterpolationFnc: function(value) {
-              return value;
+          }, {
+            stackBars: true,
+            axisY: {
+              labelInterpolationFnc: function (value) {
+                return value;
+              }
             }
-          }
-        }).on('draw', function(data) {
-          if(data.type === 'bar') {
-            data.element.attr({
-              style: 'stroke-width: 30px'
-            });
-          }
-        });
-      </script>
+          }).on('draw', function (data) {
+            if (data.type === 'bar') {
+              data.element.attr({
+                style: 'stroke-width: 30px'
+              });
+            }
+          });
+        </script>
+        <table id='pips' class="table table-striped table-hover table-responsive text-center">
+          <thead>
+          <tr>
+            <th class="text-center">Year</th>
+            <th class="text-center">Jan</th>
+            <th class="text-center">Feb</th>
+            <th class="text-center">Mar</th>
+            <th class="text-center">Apr</th>
+            <th class="text-center">May</th>
+            <th class="text-center">Jun</th>
+            <th class="text-center">Jul</th>
+            <th class="text-center">Aug</th>
+            <th class="text-center">Sep</th>
+            <th class="text-center">Oct</th>
+            <th class="text-center">Nov</th>
+            <th class="text-center">Dec</th>
+            <th class="text-center">Total</th>
+          </tr>
+          </thead>
+          <tbody>
+          <% if @deals_by_years_months["#{Date.today.year}"] %>
+              <tr>
+                <td>
+                  <%= Date.today.year %>
+                </td>
+                <% for month_number in 1..12 %>
+                    <td><%= '%.2f' % calculate_pips_total(@deals_by_years_months["#{Date.today.year}"][month_number])
+                        .round(2) %></td>
+                <% end %>
+                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_year).round(2) %></td>
+              </tr>
+          <% end %>
+          <% if @deals_by_years_months["#{Date.today.year - 1}"] %>
+              <tr>
+                <td>
+                  <%= Date.today.year - 1 %>
+                </td>
+                <% for month_number in 1..12 %>
+                    <td>
+                      <%= '%.2f' % calculate_pips_total(
+                        @deals_by_years_months["#{Date.today.year - 1}"][month_number]).round(2) %>
+                    </td>
+                <% end %>
+                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.year_ago).round(2) %></td>
+              </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div role="tabpanel" class="tab-pane fade" id="profit_tab">
+        <div class="ct-chart-profit"></div>
+        <script>
+          new Chartist.Bar('.ct-chart-profit', {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            series: [
+              [
+                <% for month_number in 1..12 %>
+                <%= calculate_pips_total @deals_by_years_months["#{Date.today.year}"][month_number] %>,
+                <% end %>
+              ]
+            ]
+          }, {
+            stackBars: true,
+            axisY: {
+              labelInterpolationFnc: function (value) {
+                return value;
+              }
+            }
+          }).on('draw', function (data) {
+            if (data.type === 'bar') {
+              data.element.attr({
+                style: 'stroke-width: 30px'
+              });
+            }
+          });
+        </script>
+        <table id='profit' class="table table-striped table-hover table-responsive text-center">
+          <thead>
+          <tr>
+            <th class="text-center">Year</th>
+            <th class="text-center">Jan</th>
+            <th class="text-center">Feb</th>
+            <th class="text-center">Mar</th>
+            <th class="text-center">Apr</th>
+            <th class="text-center">May</th>
+            <th class="text-center">Jun</th>
+            <th class="text-center">Jul</th>
+            <th class="text-center">Aug</th>
+            <th class="text-center">Sep</th>
+            <th class="text-center">Oct</th>
+            <th class="text-center">Nov</th>
+            <th class="text-center">Dec</th>
+            <th class="text-center">Total</th>
+          </tr>
+          </thead>
+          <tbody>
+          <% if @deals_by_years_months["#{Date.today.year}"] %>
+              <tr>
+                <td>
+                  <%= Date.today.year %>
+                </td>
+                <% for month_number in 1..12 %>
+                    <td>
+                      <%= '%.2f' % calculate_pips_total(@deals_by_years_months["#{Date.today.year}"][month_number])
+                        .round(2) %>
+                    </td>
+                <% end %>
+                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_year).round(2) %></td>
+              </tr>
+          <% end %>
+          <% if @deals_by_years_months["#{Date.today.year - 1}"] %>
+              <tr>
+                <td>
+                  <%= Date.today.year - 1 %>
+                </td>
+                <% for month_number in 1..12 %>
+                    <td>
+                      <%= '%.2f' % calculate_pips_total(
+                        @deals_by_years_months["#{Date.today.year - 1}"][month_number]).round(2) %>
+                    </td>
+                <% end %>
+                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.year_ago).round(2) %></td>
+              </tr>
+          <% end %>
+          </tbody>
+        </table>
+      </div>
     </div>
     <h2>Summary</h2>
     <table id='summary' class="table table-striped table-hover table-responsive text-center">
@@ -108,7 +240,7 @@
           /
           <%= sanitize (profit_loss_format(long_positions_profit_loss(@deals_by_span.this_year))) %>
         </td>
-        <td><%= sanitize profit_loss_format(total_positions_profit_loss(@deals_by_span.this_year))%></td>
+        <td><%= sanitize profit_loss_format(total_positions_profit_loss(@deals_by_span.this_year)) %></td>
       </tr>
       </tbody>
     </table>
@@ -158,18 +290,18 @@
       </tr>
       </thead>
       <tbody>
-          <% @deals.each do |transaction| %>
-              <tr>
-                <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
-                <td><%= '%.2f' % transaction["size"].round(2) %></td>
-                <td><%= '%.2f' % transaction["openLevel"].round(2) %></td>
-                <td><%= '%.2f' % transaction["closeLevel"].round(2) %></td>
-                <td><%= '%.2f' % calculate_pips(transaction) if calculate_pips(transaction) %></td>
-                <td><%= transaction['dateUtc'] %></td>
-                <td><%= transaction["currency"] %></td>
-                <td><%= sanitize (profit_loss_format(transaction["profitAndLoss"])) %></td>
-              </tr>
-          <% end %>
+      <% @deals.each do |transaction| %>
+          <tr>
+            <td><%= transaction_buy_sell_title(transaction) %><%= transaction["instrumentName"] %></td>
+            <td><%= '%.2f' % transaction["size"].round(2) %></td>
+            <td><%= '%.2f' % transaction["openLevel"].round(2) %></td>
+            <td><%= '%.2f' % transaction["closeLevel"].round(2) %></td>
+            <td><%= '%.2f' % calculate_pips(transaction) if calculate_pips(transaction) %></td>
+            <td><%= transaction['dateUtc'] %></td>
+            <td><%= transaction["currency"] %></td>
+            <td><%= sanitize (profit_loss_format(transaction["profitAndLoss"])) %></td>
+          </tr>
+      <% end %>
       </tbody>
     </table>
 <% end %>
