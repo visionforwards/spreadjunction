@@ -18,29 +18,3 @@ h1, .h1, h2, .h2, h3, .h3 {
   margin-top: 50px;
   text-transform: uppercase;
 }
-
-.checkbox label, .radio label, label {
-  color: #bdbdbd;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.42857;
-}
-
-.form-control {
-  font-size: 12px;
-  height: 26px;
-  line-height: 1.42857;
-  padding: 7px 0;
-}
-
-.dataTables_wrapper {
-  clear: both;
-  margin: -10px 0 0;
-  position: relative;
-}
-
-.has_filter {
-  clear: both;
-  margin: -5px 0 0;
-  position: relative;
-}
