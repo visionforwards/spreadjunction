@@ -1,11 +1,11 @@
 module HistoriesHelper
   def profitable_percentage(transactions)
-    profitable_transactions = transactions.select {|transaction| transaction["profitAndLoss"] > 0}
+    profitable_transactions = transactions.select { |transaction| transaction["profitAndLoss"] > 0 }
     profitable_transactions.count.to_f / transactions.count.to_f * 100
   end
 
   def short_positions(transactions)
-    transactions.select {|transaction| transaction["size"] < 0}
+    transactions.select { |transaction| transaction["size"] < 0 }
   end
 
   def long_positions_count(transactions)
@@ -17,31 +17,33 @@ module HistoriesHelper
   end
 
   def long_positions(transactions)
-    transactions.select {|transaction| transaction["size"] > 0}
+    transactions.select { |transaction| transaction["size"] > 0 }
   end
 
   def short_positions_profit_loss(transactions)
     profit_loss = 0
-    short_positions = short_positions(transactions)
-    short_positions.each do |position|
-      profit_loss += position["profitAndLoss"]
+    if transactions
+      short_positions = short_positions(transactions)
+      short_positions.each do |position|
+        profit_loss += position["profitAndLoss"]
+      end
     end
     profit_loss
   end
 
   def long_positions_profit_loss(transactions)
     profit_loss = 0
-    long_positions = long_positions(transactions)
-    long_positions.each do |position|
-      profit_loss += position["profitAndLoss"]
+    if transactions
+      long_positions = long_positions(transactions)
+      long_positions.each do |position|
+        profit_loss += position["profitAndLoss"]
+      end
     end
     profit_loss
   end
 
   def total_positions_profit_loss(transactions)
     profit_loss = long_positions_profit_loss(transactions) + short_positions_profit_loss(transactions)
-    #currency = transactions.first['currency']
-    #profit_loss_format(profit_loss, currency)
   end
 
   def transaction_buy_sell_title(transaction)

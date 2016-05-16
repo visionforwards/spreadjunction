@@ -110,7 +110,7 @@
             series: [
               [
                 <% for month_number in 1..12 %>
-                <%= calculate_pips_total @deals_by_years_months["#{Date.today.year}"][month_number] %>,
+                  <%= total_positions_profit_loss(@deals_by_years_months["#{Date.today.year}"][month_number]) %>,
                 <% end %>
               ]
             ]
@@ -156,11 +156,13 @@
                 </td>
                 <% for month_number in 1..12 %>
                     <td>
-                      <%= '%.2f' % calculate_pips_total(@deals_by_years_months["#{Date.today.year}"][month_number])
-                        .round(2) %>
+                      <%= sanitize profit_loss_format(total_positions_profit_loss(
+                              @deals_by_years_months["#{Date.today.year}"][month_number])) %>
                     </td>
                 <% end %>
-                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_year).round(2) %></td>
+                <td>
+                  <%= sanitize profit_loss_format(total_positions_profit_loss(@deals_by_span.this_year)) %>
+                </td>
               </tr>
           <% end %>
           <% if @deals_by_years_months["#{Date.today.year - 1}"] %>
@@ -170,11 +172,11 @@
                 </td>
                 <% for month_number in 1..12 %>
                     <td>
-                      <%= '%.2f' % calculate_pips_total(
-                        @deals_by_years_months["#{Date.today.year - 1}"][month_number]).round(2) %>
+                      <%= sanitize  profit_loss_format(total_positions_profit_loss(
+                        @deals_by_years_months["#{Date.today.year - 1}"][month_number])) %>
                     </td>
                 <% end %>
-                <td><%= '%.2f' % calculate_pips_total(@deals_by_span.year_ago).round(2) %></td>
+                <td><%= sanitize profit_loss_format(total_positions_profit_loss(@deals_by_span.year_ago)) %></td>
               </tr>
           <% end %>
           </tbody>

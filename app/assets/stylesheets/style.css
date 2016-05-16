@@ -4,3 +4,7 @@
 .top-buffer-10 {
     margin-top: 10px;
 }
+
+.nav .active {
+    background-color: #00cec0;
+}
