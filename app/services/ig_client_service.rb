@@ -14,7 +14,6 @@ class IGClientService
       faraday.adapter  Faraday.default_adapter  # make requests with Net::HTTP
     end
     response = auth(username, password)
-    ap response
     @token = response.headers["x-security-token"]
     @cst = response.headers["CST"]
     self

@@ -120,9 +120,19 @@
             series: [
               [
                 <% for month_number in 1..12 %>
-                  <%= total_positions_profit_loss(@deals_by_years_months["#{Date.today.year}"][month_number]) %>,
+                {meta: 'Win: ' +
+                <%= profitable_percentage(@deals_by_years_months["#{Date.today.year}"][month_number]) %>
+                + '%',
+                  value: <%= '%.2f' %
+                  total_positions_profit_loss(@deals_by_years_months["#{Date.today.year}"][month_number]) %>},
                 <% end %>
               ]
+            ]
+          }, {
+            plugins: [
+              Chartist.plugins.tooltip({
+                class: 'btn btn-primary'
+              })
             ]
           }, {
             stackBars: true,
