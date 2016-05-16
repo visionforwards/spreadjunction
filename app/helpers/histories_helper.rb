@@ -1,7 +1,11 @@
 module HistoriesHelper
   def profitable_percentage(transactions)
-    profitable_transactions = transactions.select { |transaction| transaction["profitAndLoss"] > 0 }
-    profitable_transactions.count.to_f / transactions.count.to_f * 100
+    if transactions
+      profitable_transactions = transactions.select { |transaction| transaction["profitAndLoss"] > 0 }
+      profitable_transactions.count.to_f / transactions.count.to_f * 100
+    else
+      0
+    end
   end
 
   def short_positions(transactions)
