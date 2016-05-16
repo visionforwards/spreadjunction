@@ -44,6 +44,6 @@ footer {
     margin-top: 40px;
 }
 
-.dataTables_paginate .paging_simple_numbers {
+.dataTables_paginate, .paging_simple_numbers {
     font-size: 12px;
 }
