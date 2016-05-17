@@ -1,19 +1,30 @@
 <div class="row">
   <%= form_tag("/histories/refresh", method: "post") do %>
-      <div class="col-lg-3 text-left">
-        <input id="api_key" name="api_key" type="text"
-               class="form-control top-buffer-10" placeholder="API KEY">
-      </div>
-      <div class="col-lg-3 text-left">
+      <div class="col-lg-4 text-left">
         <input id="username" name="username" type="text"
                class="form-control top-buffer-10" placeholder="API LOGIN">
       </div>
-      <div class="col-lg-3 text-left">
+      <div class="col-lg-4 text-left">
         <input id="password" name="password" type="password"
                class="form-control top-buffer-10" placeholder="API PASSWORD">
       </div>
-      <div class="col-lg-3 text-right">
+      <div class="col-lg-4 text-right">
         <button type="submit" class="form-control btn btn-primary">Load</button>
+      </div>
+      <div class="col-lg-12 text-left">
+        <label for="production" class="top-buffer-10">Production mode</label>
+        <%= check_box_tag 'production' %>
+      </div>
+      <div class="col-lg-12 text-left">
+        <label id="production_disclaimer" class="text-warning">
+          <strong>Note: </strong>We currently only support IG.
+          Enter your normal IG login details to access your dashboard. We do not store your IG login details.
+        </label>
+        <label id="demo_disclaimer" class="text-warning">
+          <strong>Note: </strong>We currently only support IG.
+          For demo accounts you must first create a separate demo login in
+          Settings => Web API Keys => Web API demo login details. Click login with our demo account.
+        </label>
       </div>
   <% end %>
 </div>

@@ -5,8 +5,8 @@ class IGClientService
   @api_key
   @connection
 
-  def initialize(username, password, api_key)
-    @base_url = 'https://demo-api.ig.com'
+  def initialize(username, password, api_key, api_url)
+    @base_url = api_url
     @api_key = api_key
     @connection = Faraday.new(url: @base_url) do |faraday|
       faraday.request  :url_encoded             # form-encode POST params

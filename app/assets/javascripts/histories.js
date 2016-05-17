@@ -38,4 +38,16 @@ var marketsTable = $(document).ready(function () {
     });
   });
 
+  $('#production_disclaimer').hide();
+  $('#production').on('change', function(){
+    if(this.checked) {
+      $('#production_disclaimer').show();
+      $('#demo_disclaimer').hide();
+    }
+    else {
+      $('#production_disclaimer').hide();
+      $('#demo_disclaimer').show();
+    }
+  });
+
 });
