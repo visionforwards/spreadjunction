@@ -2,11 +2,11 @@
   <%= form_tag("/histories/refresh", method: "post") do %>
       <div class="col-lg-4 text-left">
         <input id="username" name="username" type="text"
-               class="form-control top-buffer-10" placeholder="API LOGIN">
+               class="form-control top-buffer-10" placeholder="IG LOGIN">
       </div>
       <div class="col-lg-4 text-left">
         <input id="password" name="password" type="password"
-               class="form-control top-buffer-10" placeholder="API PASSWORD">
+               class="form-control top-buffer-10" placeholder="IG PASSWORD">
       </div>
       <div class="col-lg-4 text-right">
         <button type="submit" class="form-control btn btn-primary">Load</button>
@@ -221,6 +221,7 @@
         <th class="text-center">Period</th>
         <th class="text-center">Pips</th>
         <th class="text-center">Win %</th>
+        <th class="text-center">Profit Factor</th>
         <th class="text-center">Trades</th>
         <th class="text-center">Short/Long P/L</th>
         <th class="text-center">Total P/L</th>
@@ -231,6 +232,7 @@
         <td><strong>Today</strong></td>
         <td><%= '%.2f' % calculate_pips_total(@deals_by_span.today).round(2) %></td>
         <td><%= '%.2f' % profitable_percentage(@deals_by_span.today).round(2) %></td>
+        <td><%= profit_factor(@deals_by_span.today) %></td>
         <td><%= @deals_by_span.today.count %></td>
         <td>
           <%= sanitize (profit_loss_format(short_positions_profit_loss(@deals_by_span.today))) %>
@@ -243,6 +245,7 @@
         <td>This week</td>
         <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_week).round(2) %></td>
         <td><%= '%.2f' % profitable_percentage(@deals_by_span.this_week).round(2) %></td>
+        <td><%= profit_factor(@deals_by_span.this_week) %></td>
         <td><%= @deals_by_span.this_week.count %></td>
         <td>
           <%= sanitize (profit_loss_format(short_positions_profit_loss(@deals_by_span.this_week))) %>
@@ -255,6 +258,7 @@
         <td>This month</td>
         <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_month).round(2) %></td>
         <td><%= '%.2f' % profitable_percentage(@deals_by_span.this_month).round(2) %></td>
+        <td><%= profit_factor(@deals_by_span.this_month) %></td>
         <td><%= @deals_by_span.this_month.count %></td>
         <td>
           <%= sanitize (profit_loss_format(short_positions_profit_loss(@deals_by_span.this_month))) %>
@@ -267,6 +271,7 @@
         <td>This year</td>
         <td><%= '%.2f' % calculate_pips_total(@deals_by_span.this_year).round(2) %></td>
         <td><%= '%.2f' % profitable_percentage(@deals_by_span.this_year).round(2) %></td>
+        <td><%= profit_factor(@deals_by_span.this_year) %></td>
         <td><%= @deals_by_span.this_year.count %></td>
         <td>
           <%= sanitize (profit_loss_format(short_positions_profit_loss(@deals_by_span.this_year))) %>

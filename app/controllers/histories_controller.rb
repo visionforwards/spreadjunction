@@ -8,11 +8,14 @@ class HistoriesController < ApplicationController
     if params[:production]
       api_key = 'c1abed0832822d4967ba576a6bca4019798b7844'
       api_url = 'https://api.ig.com'
+      authorize(params[:username], params[:password], api_key, api_url)
     else
       api_key = 'd5c97c35af163e0dcdfb1d1ea546e6c4d1050d85'
       api_url = 'https://demo-api.ig.com'
+      username = 'spreadj'
+      password = 'Love2trade!'
+      authorize(username, password, api_key, api_url)
     end
-    authorize(params[:username], params[:password], api_key, api_url)
     fetch_deal_history(2.years.ago.at_beginning_of_year)
     render :index
   end

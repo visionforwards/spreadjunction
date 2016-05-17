@@ -8,6 +8,33 @@ module HistoriesHelper
     end
   end
 
+  def profit_factor(transactions)
+    profit_factor = 0.00
+    total_profit = 0
+    total_loss = 0
+    if transactions
+      profitable_transactions = transactions.select { |transaction| transaction["profitAndLoss"] > 0 }
+      loss_transactions = transactions.select { |transaction| transaction["profitAndLoss"] < 0 }
+
+      profitable_transactions.each do |transaction|
+        total_profit += transaction["profitAndLoss"]
+      end
+
+      loss_transactions.each do |transaction|
+        total_loss += transaction["profitAndLoss"]
+      end
+
+      unless total_loss == 0
+        profit_factor = total_profit / total_loss
+        '%.2f' % profit_factor.round(2)
+      else
+        'NaN'
+      end
+    else
+      'NaN'
+    end
+  end
+
   def short_positions(transactions)
     transactions.select { |transaction| transaction["size"] < 0 }
   end
