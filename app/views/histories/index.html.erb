@@ -47,7 +47,7 @@
               [
                 <% for month_number in 1..12 %>
                 {meta: 'Win: ' +
-                  <%= profitable_percentage(@deals_by_years_months["#{Date.today.year}"][month_number]) %>
+                  <%= profitable_percentage(@deals_by_years_months["#{Date.today.year}"][month_number]).round(2) %>
                   + '%',
                   value: <%= '%.2f' %
                   calculate_pips_total(@deals_by_years_months["#{Date.today.year}"][month_number]).round(2) %>},
@@ -133,7 +133,7 @@
               [
                 <% for month_number in 1..12 %>
                 {meta: 'Win: ' +
-                <%= profitable_percentage(@deals_by_years_months["#{Date.today.year}"][month_number]) %>
+                <%= profitable_percentage(@deals_by_years_months["#{Date.today.year}"][month_number]).round(2) %>
                 + '%',
                   value: <%= '%.2f' %
                   total_positions_profit_loss(@deals_by_years_months["#{Date.today.year}"][month_number]) %>},
