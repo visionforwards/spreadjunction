@@ -38,7 +38,7 @@ var marketsTable = $(document).ready(function () {
     });
   });
 
-  $('#production_disclaimer').hide();
+  $('#demo_disclaimer').hide();
   $('#production').on('change', function(){
     if(this.checked) {
       $('#production_disclaimer').show();
@@ -48,6 +48,13 @@ var marketsTable = $(document).ready(function () {
       $('#production_disclaimer').hide();
       $('#demo_disclaimer').show();
     }
+  });
+
+  $('#predefined_demo').click(function (e) {
+    e.preventDefault();
+    $('#username').val('');
+    $('#password').val('');
+    $('#form-submit').trigger( "click" );
   });
 
 });
