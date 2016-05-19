@@ -54,6 +54,7 @@ var marketsTable = $(document).ready(function () {
     e.preventDefault();
     $('#username').val('');
     $('#password').val('');
+    $('#production').attr('checked', false);
     $('#form-submit').trigger( "click" );
   });
 
