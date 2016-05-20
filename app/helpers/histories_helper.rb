@@ -21,7 +21,7 @@ module HistoriesHelper
       end
 
       loss_transactions.each do |transaction|
-        total_loss += transaction["profitAndLoss"]
+        total_loss -= transaction["profitAndLoss"]
       end
 
       unless total_loss == 0
